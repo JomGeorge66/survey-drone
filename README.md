@@ -31,7 +31,8 @@ A survey drone for paddy fields · TiHAN / NIT Andhra Pradesh
 [The drone](#-the-drone) ·
 [How it fits together](#-how-it-fits-together) ·
 [Docs](#-docs) ·
-[Try it on a laptop](#-try-it-on-a-laptop)
+[Try it on a laptop](#-try-it-on-a-laptop) ·
+[License](#-license)
 
 <img src="docs/images/dashboard-devsim.webp" alt="The survey dashboard: a paddy field split into nine colour-coded sorties on satellite imagery, sorties 1 and 2 photographed (white), the drone half-way along a pass of sortie 3, with live altitude, speed and photo counts in the side panel" width="100%">
 
@@ -259,5 +260,9 @@ Then open http://localhost:8000, draw a field, plan it and upload sorties; devsi
 
 > [!TIP]
 > The real proof before hardware is ArduPilot SITL: [`docs/reference.md`](docs/reference.md) R12 runs the whole field drill.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jom George
 
 <p align="right"><a href="#readme-top">↑ back to top</a></p>
