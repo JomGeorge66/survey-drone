@@ -1,0 +1,116 @@
+/*
+  Layout: the map is the instrument and fills the screen; a 420 px rail on the right reads top to
+  bottom like the crew card: what to do next, then the three steps (Field, Plan, Fly), then the log.
+  Under 900 px the rail stacks below the map.
+
+  Colour: neutral straw-grey neutrals with a slight green bias; ink-black primary buttons for
+  sunlight contrast; one blue accent for focus and "do this next". Status colours (good / warning /
+  critical) are the dataviz status steps, always paired with an icon and a word, never colour alone.
+  Sortie colours live in src/lib/sortieColors.ts (they sit on satellite imagery, not on these surfaces).
+
+  Type: system faces only, because the field laptop is often offline. Figures use a monospace face
+  so telemetry columns line up and read like an instrument.
+*/
+:root {
+  --bg: #eceee7;
+  --surface: #fafbf7;
+  --surface-2: #f1f3ed;
+  --surface-3: #e3e6dc;
+  --line: #d4d8cc;
+  --line-strong: #a9afa0;
+  --ink: #15170f;
+  --ink-2: #464b3f;
+  --ink-3: #686e60;
+  --accent: #2b52c2;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2e8fa;
+  --btn: #15170f;
+  --btn-ink: #fafbf7;
+  --btn-hover: #2d3126;
+
+  /* status marks (fixed across themes) and their text steps (per theme) */
+  --good: #0ca30c;
+  --warn: #fab219;
+  --serious: #ec835a;
+  --crit: #d03b3b;
+  --good-ink: #006300;
+  --warn-ink: #7d5200;
+  --crit-ink: #a82222;
+  --good-soft: #e3f3df;
+  --warn-soft: #fbf0d4;
+  --crit-soft: #f8e0dc;
+
+  --map-bg: #3d4a32;
+  --shadow: 0 1px 2px rgba(21, 23, 15, 0.08), 0 4px 16px rgba(21, 23, 15, 0.08);
+
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-num: "Cascadia Mono", "SF Mono", ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 11px;
+  --fs-s: 12.5px;
+  --fs-m: 14px;
+  --fs-l: 16px;
+  --fs-xl: 19px;
+  --fs-xxl: 24px;
+
+  --r-s: 4px;
+  --r-m: 6px;
+  --rail: 420px;
+  --header: 52px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e100c;
+    --surface: #161912;
+    --surface-2: #1c2017;
+    --surface-3: #252a1f;
+    --line: #2c3227;
+    --line-strong: #4a5240;
+    --ink: #eceee6;
+    --ink-2: #bcc1b2;
+    --ink-3: #8f9685;
+    --accent: #86a2ff;
+    --accent-ink: #0e100c;
+    --accent-soft: #1d2647;
+    --btn: #eceee6;
+    --btn-ink: #0e100c;
+    --btn-hover: #d3d7cb;
+    --good-ink: #4fd04f;
+    --warn-ink: #f6c24e;
+    --crit-ink: #ff7a7a;
+    --good-soft: #142a12;
+    --warn-soft: #2e2510;
+    --crit-soft: #351513;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e100c;
+  --surface: #161912;
+  --surface-2: #1c2017;
+  --surface-3: #252a1f;
+  --line: #2c3227;
+  --line-strong: #4a5240;
+  --ink: #eceee6;
+  --ink-2: #bcc1b2;
+  --ink-3: #8f9685;
+  --accent: #86a2ff;
+  --accent-ink: #0e100c;
+  --accent-soft: #1d2647;
+  --btn: #eceee6;
+  --btn-ink: #0e100c;
+  --btn-hover: #d3d7cb;
+  --good-ink: #4fd04f;
+  --warn-ink: #f6c24e;
+  --crit-ink: #ff7a7a;
+  --good-soft: #142a12;
+  --warn-soft: #2e2510;
+  --crit-soft: #351513;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}

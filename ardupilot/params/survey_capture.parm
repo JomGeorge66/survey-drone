@@ -1,0 +1,16 @@
+# SITL / reference only. For the real drone use docs/drone-params.md (do NOT load this file there:
+# the drone keeps WPNAV_SPEED 200 and its own panel-switch channel).
+# Load in Mission Planner: Config -> Full Parameter List -> Load from file -> Write Params, then reboot.
+# CUAV Pixhawk V6X, ArduCopter 4.7.x. TELEM2 = SERIAL2 -> Jetson.
+SERIAL2_PROTOCOL,2
+SERIAL2_BAUD,921
+CAM1_TYPE,5
+CAM1_INTRVAL_MIN,0.5
+CAM_AUTO_ONLY,1
+CAM_MAX_ROLL,10
+# Pick a spare 2-position switch for test shots and calibration-panel shots (here RC8):
+RC8_OPTION,9
+# AUTO-mission default horizontal speed. Dashboard sorties set their own speed (DO_CHANGE_SPEED);
+# this only matters for missions without a speed item. 4.7 name and m/s (WPNAV_SPEED 500 cm/s on 4.6;
+# 4.7.2 SITL silently ignores the old name). For SITL with the drone's motion: sitl_drone_motion.parm.
+WP_SPD,5

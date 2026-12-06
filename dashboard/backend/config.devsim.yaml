@@ -1,0 +1,18 @@
+# Dashboard against devsim, the stand-in vehicle for UI work on any laptop (no SITL, works on Windows):
+#   python -m devsim --auto-pilot            (terminal 1)
+#   python -m surveydash -c config.devsim.yaml   (terminal 2)
+# devsim is not ArduPilot. Anything that matters is proven in SITL (config.sitl.yaml).
+data_dir: ./.devsim-data
+
+mavlink:
+  connection: tcp:127.0.0.1:5770
+
+capture:
+  url: http://127.0.0.1:8080        # devsim serves a fake /camera/status here
+
+battery:
+  cells: 3
+
+energy:
+  full_pack_minutes: 8              # devsim's default pack, so a 10-acre field needs a few sorties
+  flight_log: null

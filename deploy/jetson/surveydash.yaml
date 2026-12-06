@@ -1,0 +1,32 @@
+# The Jetson's dashboard config, tracked in git. /etc/surveydash.yaml is a symlink to this file
+# (deploy/jetson/setup-services.sh, step 4). Change it on the laptop, push, then on the Jetson:
+#   cd ~/ms-survey-drone && git pull && sudo systemctl restart surveydash
+# Only override what differs from surveydash/config.py (all options: dashboard/backend/config.example.yaml).
+#   python -m surveydash -c /etc/surveydash.yaml
+data_dir: /home/jetson/surveydash-data  # runs as user jetson; /data is root-only (surveycam runs as root)
+
+http:
+  host: 0.0.0.0                     # reachable over the Jetson hotspot and Tailscale
+  port: 8000
+
+mavlink:
+  connection: udpin:127.0.0.1:14561 # mavlink-router: /dev/ttyTHS1 -> 14560 (capture) + 14561 (dashboard)
+  system_id: 245                    # never 255: that is Mission Planner on the radio
+  component_id: 191
+
+capture:
+  url: http://127.0.0.1:8080        # capture service field page / API on the same Jetson
+
+battery:
+  cells: 6                          # GenX Pro+ 6S 16 Ah solid-state Li-ion
+  chemistry: liion
+  min_start_pct: 40                 # refuse to upload a sortie below this resting charge
+
+energy:
+  full_pack_minutes: 34             # measured 12 Nov, hover to the low failsafe (docs/battery.md); flight-log.csv takes over at 3 flights
+  reserve_pct: 30                   # 0.7 x 34 = ~24 min per full pack, arm to disarm. 25 -> ~26 min (calm days)
+  flight_log: /home/jetson/ms-survey-drone/docs/flight-log.csv
+
+limits:
+  max_area_ha: 50
+  max_home_distance_m: 1000         # refuse to upload if the drone is further than this from the field

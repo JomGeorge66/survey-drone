@@ -1,0 +1,16 @@
+[Unit]
+Description=Survey dashboard (planner, sorties, AUTO-mission upload) on port 8000
+After=network-online.target mavlink-router.service surveycam.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# not root: the dashboard needs no privileges (UDP 14561, port 8000, its data in the user's home)
+User=@USER@
+WorkingDirectory=@REPO@/dashboard/backend
+ExecStart=@REPO@/dashboard/backend/.venv/bin/python -m surveydash -c /etc/surveydash.yaml
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

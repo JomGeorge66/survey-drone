@@ -1,0 +1,125 @@
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "header" "main";
+  height: 100%;
+  background: var(--bg);
+}
+
+.main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail);
+  min-height: 0;
+}
+
+.mapWrap {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  flex: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: var(--surface-3);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: var(--surface);
+}
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-family: var(--font-num);
+  font-size: var(--fs-xs);
+}
+
+.tab[aria-selected="true"] .step {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1100px) {
+  .app {
+    --rail: 370px;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    height: auto;
+    min-height: 100%;
+  }
+
+  /* phone: the next action goes above the map, the steps below it */
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prompt {
+    order: -1;
+  }
+
+  .mapWrap {
+    height: 48vh;
+    min-height: 300px;
+  }
+
+  .rail {
+    display: contents;
+  }
+
+  .tabs {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .panel {
+    overflow: visible;
+    background: var(--surface);
+  }
+}

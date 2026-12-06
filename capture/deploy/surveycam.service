@@ -1,0 +1,19 @@
+[Unit]
+Description=Survey camera (Pixhawk-triggered ZED X capture)
+After=network.target zed_x_daemon.service
+Wants=zed_x_daemon.service
+
+[Service]
+Type=simple
+# root: needs the serial port, may set the clock from GPS, and can power off on request
+User=root
+# files 644, folders 755: readable by the jetson user through ~/Desktop/surveys
+UMask=0022
+WorkingDirectory=/opt/jetson-survey
+ExecStart=/opt/jetson-survey/venv/bin/python -m surveycam -c /etc/surveycam.yaml
+Restart=always
+RestartSec=3
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

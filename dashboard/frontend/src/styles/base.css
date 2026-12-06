@@ -1,0 +1,142 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+input[type="number"],
+input[type="text"] {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  padding: 5px 8px;
+  min-width: 0;
+}
+
+input[type="number"]:disabled,
+input[type="text"]:disabled {
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
+
+input[type="range"] {
+  accent-color: var(--ink);
+  width: 100%;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet chrome in our palette */
+.leaflet-container {
+  background: var(--map-bg);
+  font-family: var(--font-ui);
+}
+
+.leaflet-bar a,
+.leaflet-control-layers {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line) !important;
+}
+
+.leaflet-control-scale-line {
+  background: rgba(250, 251, 247, 0.85);
+  border-color: #15170f;
+  color: #15170f;
+  font-family: var(--font-num);
+}
+
+.leaflet-tooltip.map-tip {
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  padding: 4px 8px;
+  border-radius: var(--r-s);
+}

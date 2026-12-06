@@ -1,0 +1,66 @@
+# /etc/surveydash.yaml on the Jetson (Phase 5). Only override what differs from surveydash/config.py.
+#   python -m surveydash -c /etc/surveydash.yaml
+data_dir: /home/jetson/surveydash-data  # runs as user jetson; /data is root-only (surveycam runs as root)
+
+http:
+  host: 0.0.0.0                     # reachable over the Jetson hotspot and Tailscale
+  port: 8000
+
+mavlink:
+  connection: udpin:127.0.0.1:14561 # mavlink-router: /dev/ttyTHS1 -> 14560 (capture) + 14561 (dashboard)
+  system_id: 245                    # never 255: that is Mission Planner on the radio
+  component_id: 191
+
+capture:
+  url: http://127.0.0.1:8080        # capture service field page / API on the same Jetson
+
+# The camera the plans are made for: a profile in `cameras` (surveydash/config.py has zedx-2.2mm, the
+# drone's, zedx-2.2mm-turned, the same camera turned 90 degrees on its mount, and zedx-4mm). A new
+# camera is one more profile here, then `camera: <its name>`, e.g.
+#   camera: my-camera
+#   cameras:
+#     my-camera: {name: ..., focal_mm: ..., sensor_w_mm: ..., sensor_h_mm: ..., image_w_px: ...,
+#                 image_h_px: ..., exposure_us: ..., blocked_px: [], mount_yaw_deg: 0}
+# mount_yaw_deg: where the image's top edge points, clockwise from the drone's nose (0 = forward,
+# 90 = the drone's right). Not 0: the drone flies every pass turned so the image top still leads.
+# Changing camera or mount: change camera.mask_px and camera.mount_yaw_deg in /etc/surveycam.yaml to
+# match (the upload checks block until they do), then start a new survey.
+camera: zedx-2.2mm
+
+battery:
+  cells: 6                          # GenX Pro+ 6S 16 Ah solid-state Li-ion
+  chemistry: liion
+  min_start_pct: 40                 # refuse to upload a sortie below this resting charge
+
+energy:
+  full_pack_minutes: 34             # measured 12 Nov (docs/battery.md); flight-log.csv takes over once it has 3 flights
+  reserve_pct: 30
+  flight_log: /home/jetson/ms-survey-drone/docs/flight-log.csv
+
+survey_defaults:
+  # Survey speed for NEW surveys. Each survey can change it in Plan -> "Survey speed" (1-10 m/s) until
+  # its first sortie flies. It is written into every sortie (DO_CHANGE_SPEED), so the drone's own
+  # WPNAV_SPEED (2 m/s) is not used for surveys. Faster = shorter sorties but more motion blur
+  # (the Plan tab shows the blur).
+  speed_ms: 5
+
+# How THIS drone flies (for sortie times). Copied from its parameters (docs/drone-params.md); the
+# defaults in surveydash/config.py are the same values. If you change one on the drone, change it here.
+# Units are m/s etc.; the drone (firmware 4.6) shows cm/s: WPNAV_SPEED_UP 150 -> climb_ms 1.5.
+vehicle:
+  climb_ms: 1.5                     # WPNAV_SPEED_UP
+  descent_ms: 1.0                   # LAND_SPEED_HIGH, or WPNAV_SPEED_DN when that is 0
+  land_ms: 0.5                      # LAND_SPEED
+  land_alt_low_m: 10                # LAND_ALT_LOW
+  rtl_speed_ms: 4.5                 # RTL_SPEED
+  rtl_alt_m: 10                     # RTL_ALT
+  rtl_loit_s: 1.0                   # RTL_LOIT_TIME (ms on the drone)
+  accel_ms2: 1.5                    # WPNAV_ACCEL
+  jerk_ms3: 1.0                     # WPNAV_JERK
+  yaw_rate_dps: 60                  # ATC_SLEW_YAW (cdeg/s on the drone)
+  takeoff_s: 2.5                    # TKOFF_SLEW_TIME + MOT_SPOOL_TIME
+  ground_s: 10                      # armed on the ground: pilot Loiter -> AUTO, landing detection
+
+limits:
+  max_area_ha: 50
+  max_home_distance_m: 1000         # refuse to upload if the drone is further than this from the field

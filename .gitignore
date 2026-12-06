@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+logs/
+*.BIN
+*.bin
+*.tlog
+*.tif
+*.tiff
+eeprom.bin
+runtime/
+surveys-sim/
+.devsim-data/
+first flight logs/

@@ -1,0 +1,54 @@
+# The real drone's motion settings, for SITL only (ArduCopter 4.7.2 SITL names and units).
+# Source: the drone's export of 11 Nov 2026 (ardupilot/params/snapshots/), firmware 4.6.x, whose names
+# are the old ones in cm/s (shown after each line). 4.7 renamed and converted them to m/s.
+# Load after survey_capture.parm so SITL flies sorties with the drone's speeds, accelerations, RTL
+# and landing, and the dashboard's time estimates can be checked against it.
+# Not attitude/rate tuning: SITL's frame is different.
+WP_SPD,2
+# drone: WPNAV_SPEED 200
+WP_SPD_UP,1.5
+# drone: WPNAV_SPEED_UP 150
+WP_SPD_DN,1
+# drone: WPNAV_SPEED_DN 100
+WP_ACC,1.5
+# drone: WPNAV_ACCEL 150
+WP_ACC_Z,0.6
+# drone: WPNAV_ACCEL_Z 60
+WP_ACC_CNR,0
+# drone: WPNAV_ACCEL_C 0
+WP_JERK,1
+# drone: WPNAV_JERK 1
+WP_RADIUS_M,0.8
+# drone: WPNAV_RADIUS 80
+PSC_NE_JERK,5
+# drone: PSC_JERK_XY 5
+PSC_D_JERK,5
+# drone: PSC_JERK_Z 5
+ATC_ANGLE_MAX,30
+# drone: ANGLE_MAX 3000
+ATC_ACC_Y_MAX,400
+# drone: ATC_ACCEL_Y_MAX 39999 (cdeg/s/s)
+ATC_RATE_WPY_MAX,60
+# drone: ATC_SLEW_YAW 6000 (cdeg/s)
+RTL_SPEED_MS,4.5
+# drone: RTL_SPEED 450
+RTL_ALT_M,10
+# drone: RTL_ALT 1000
+RTL_ALT_FINAL_M,0
+# drone: RTL_ALT_FINAL 0
+RTL_CLIMB_MIN_M,0
+# drone: RTL_CLIMB_MIN 0
+RTL_LOIT_TIME,1000
+RTL_CONE_SLOPE,3
+LAND_SPD_MS,0.5
+# drone: LAND_SPEED 50
+LAND_SPD_HIGH_MS,0
+# drone: LAND_SPEED_HIGH 0
+LAND_ALT_LOW_M,10
+# drone: LAND_ALT_LOW 1000
+TKOFF_SLEW_TIME,2
+TKOFF_THR_MAX,0.9
+MOT_SPOOL_TIME,0.5
+WP_YAW_BEHAVIOR,1
+AUTO_OPTIONS,2
+DISARM_DELAY,10

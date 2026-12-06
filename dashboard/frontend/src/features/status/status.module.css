@@ -1,0 +1,166 @@
+.bar {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 6px 12px;
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+  position: relative;
+  z-index: 1100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.app {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.job {
+  font-size: var(--fs-l);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34ch;
+}
+
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 92px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface-2);
+}
+
+.cellLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.cellValue {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cell[data-tone="ok"] .dot {
+  background: var(--good);
+}
+
+.cell[data-tone="warn"] .dot {
+  background: var(--warn);
+}
+
+.cell[data-tone="warn"] {
+  border-color: color-mix(in srgb, var(--warn) 55%, var(--line));
+}
+
+.cell[data-tone="crit"] .dot {
+  background: var(--crit);
+}
+
+.cell[data-tone="crit"] {
+  border-color: var(--crit);
+  background: var(--crit-soft);
+}
+
+.cell[data-tone="crit"] .cellValue {
+  color: var(--crit-ink);
+}
+
+.cell[data-tone="off"] .cellValue {
+  color: var(--ink-3);
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.theme:hover {
+  background: var(--surface-3);
+}
+
+.banner {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--r-m);
+  background: var(--crit-soft);
+  color: var(--crit-ink);
+  border: 1px solid var(--crit);
+  font-weight: 600;
+  font-size: var(--fs-s);
+}
+
+@media (max-width: 700px) {
+  .cells {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .cell {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+  }
+
+  .cellValue {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

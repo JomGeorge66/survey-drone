@@ -1,0 +1,12 @@
+[Unit]
+Description=MAVLink router: Pixhawk TELEM2 (/dev/ttyTHS1) -> capture (14560) + dashboard (14561)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/mavlink-routerd -c /etc/mavlink-router/main.conf
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

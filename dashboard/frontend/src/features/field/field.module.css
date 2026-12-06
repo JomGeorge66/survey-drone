@@ -1,0 +1,82 @@
+.notice {
+  padding: 12px 16px 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameRow input {
+  font-size: var(--fs-l);
+  font-weight: 600;
+  padding: 6px 8px;
+}
+
+.nameRow span {
+  font-size: var(--fs-s);
+}
+
+.create {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--surface-2);
+}
+
+.create label:first-child {
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-s);
+}
+
+.link {
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jobs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.jobs li:first-child {
+  border-top: 0;
+}
+
+.jobText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--fs-s);
+}
+
+.jobText strong {
+  font-size: var(--fs-m);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,48 @@
+# /etc/surveycam.yaml  - only override what differs from the defaults in surveycam/config.py
+data_root: /data/surveys            # on the NVMe
+timezone: Asia/Kolkata
+
+mavlink:
+  connection: /dev/ttyTHS1          # TELEM2 -> header pins 8/10 (JetPack 6). Behind mavlink-router: udpin:127.0.0.1:14560
+  baud: 921600
+
+camera:
+  type: zed                         # 'fake' to bench-test without the ZED
+  model: ZED X 2.2mm                # the wide lens: fx 725 px at 1920 x 1200 (13 Nov)
+  resolution: HD1200
+  fps: 15
+  save_right: false
+  self_calibration: false           # true = ZED SDK re-tunes the rectification at each open (fx drifts)
+  # Auto-exposure on the ground, capped for motion blur and metered away from the skid; locked when the
+  # drone reaches survey altitude, so one flight's photos share one setting. 'fixed' = the values below.
+  exposure_mode: lock_in_flight
+  max_exposure_us: 1500             # 5 m/s x 1.5 ms = 7.5 mm blur, under 0.2 px at 4.1 cm/px (30 m)
+  white_balance_k: 5500
+  # Image parts the drone covers [x0, y0, x1, y1] px: the left landing skid. Masked in every photo
+  # (Fnn_nnnn_mask.png); must match blocked_px in the dashboard's camera profile. Re-measure if the
+  # camera or the skid moves.
+  mask_px: [[150, 110, 470, 1200]]
+  # Where the image's top edge points, clockwise from the drone's nose: 0 = forward, 90 = the drone's
+  # right. Must match mount_yaw_deg in the dashboard's camera profile; geo.txt adds it to the drone's yaw.
+  # Camera turned 90 degrees (dashboard profile zedx-2.2mm-turned): copy that profile's blocked_px and
+  # mount_yaw_deg here.
+  mount_yaw_deg: 0
+
+battery:
+  cells: 6                          # your flight pack
+  chemistry: liion                  # liion | lipo (resting-voltage curve for the % estimate)
+  warn_below_pct: 90
+  hot_swap: false                   # true only after the hold-up supply is fitted
+  set_fc_charge: true               # after a swap, tell the Pixhawk the real charge of a partly used pack
+                                    # (its mAh failsafes assume a full pack). DroneCAN monitor: needs BATT_OPTIONS=1
+
+reminders:
+  enabled: true
+  panel_rc_channel: 12              # our drone's panel-shot toggle (RC12_OPTION=9; docs/drone-params.md). SITL uses 8
+  no_trigger_warn_s: 90
+
+shutdown:
+  rc_channel: 0                     # e.g. 10 = hold RC10 high for 3 s while disarmed -> clean shutdown
+
+http:
+  port: 8080

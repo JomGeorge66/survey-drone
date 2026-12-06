@@ -1,0 +1,158 @@
+.map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+.tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: calc(100% - 70px);
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: var(--r-m);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.tool:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.tool:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tool[aria-pressed="true"] {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-ink);
+}
+
+.toolPrimary {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-ink);
+}
+
+.toolPrimary:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.drawbar {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 12px;
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.drawHint {
+  font-size: var(--fs-s);
+  color: var(--ink-3);
+}
+
+.drawActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drawActions .tool {
+  box-shadow: none;
+}
+
+/* Leaflet markers (global: Leaflet adds these class names to its own elements) */
+:global(.drawing) {
+  cursor: crosshair !important;
+}
+
+:global(.bd-vertex) {
+  background: #fafbf7;
+  border: 2px solid #15170f;
+  border-radius: 2px;
+}
+
+:global(.bd-first) {
+  background: #ffd23f;
+  transform-origin: center;
+  box-shadow: 0 0 0 3px rgba(21, 23, 15, 0.5);
+}
+
+:global(.bd-mid) {
+  background: rgba(250, 251, 247, 0.55);
+  border: 1.5px solid #15170f;
+  border-radius: 50%;
+  cursor: copy;
+}
+
+:global(.sortie-label) span {
+  position: absolute;
+  transform: translate(-50%, -150%);
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--c);
+  color: #15170f;
+  font: 700 12px/1.4 var(--font-num);
+  border: 1.5px solid #15170f;
+  white-space: nowrap;
+}
+
+:global(.drone) {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: transform 150ms linear;
+}
+
+:global(.drone.armed) {
+  box-shadow: 0 0 0 3px #d03b3b;
+}
+
+:global(.drone.stale) {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+:global(.home-marker) span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #15170f;
+  color: #fafbf7;
+  border: 2px solid #fafbf7;
+  font: 700 11px/1 var(--font-ui);
+}

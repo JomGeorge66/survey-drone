@@ -1,0 +1,2 @@
+date,field,sortie,pack,rest_v_before,rest_v_after,mah,flight_min,mission_min,wind,notes
+2026-11-12,test hover,E1,1,25.18,20.86,12900,27.82,,,"Loiter hover with small left/right moves, full payload; landed once at 5:00 for a brown-out check (Jetson unpowered for the first 5 min, loose 12 V contact) then flew on; low-battery failsafe RTL at 27:49 / 12800 mAh; mAh counted from power-up (13032 after 10 min rest); load V 23.47 at 1 min, 19.9 at failsafe; touchdown 20.64 V; charger put back 13400 mAh to 25.2 V (sensor OK); AUW 4.8 kg; details docs/battery.md"

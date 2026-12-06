@@ -1,0 +1,64 @@
+.dialog {
+  --stripe: var(--warn);
+  --tint: var(--warn-soft);
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow), inset 0 6px 0 var(--stripe);
+}
+
+.dialog[data-level="critical"] {
+  --stripe: var(--crit);
+  --tint: var(--crit-soft);
+}
+
+.dialog::backdrop {
+  background: rgba(21, 23, 15, 0.45);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px 18px;
+  background: linear-gradient(var(--tint), var(--surface) 70%);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warn-ink);
+}
+
+.dialog[data-level="critical"] .eyebrow {
+  color: var(--crit-ink);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-xxl);
+  font-weight: 650;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.detail {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-l);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

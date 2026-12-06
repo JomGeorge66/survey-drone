@@ -1,0 +1,16 @@
+# 10-inch drone - GenX Pro+ solid-state Li-ion, 4S 13500 mAh
+# 4.20 V/cell full, 2.80 V/cell manufacturer cut-off
+# Recommended for normal flying. The 17 Nov 29-min endurance test flew BATT_LOW_VOLT 12.82 and
+# BATT_ARM_VOLT 13.5 instead. Update BATT_CAPACITY and the two _MAH values after the charger test
+# (docs/03-battery-and-endurance.md).
+# Load in Mission Planner: Config > Full Parameter List > Load from file > Write Params
+BATT_CAPACITY,13500
+BATT_LOW_VOLT,13.2
+BATT_LOW_MAH,2700
+BATT_CRT_VOLT,12.4
+BATT_CRT_MAH,1350
+BATT_FS_LOW_ACT,2
+BATT_FS_CRT_ACT,1
+BATT_FS_VOLTSRC,1
+BATT_LOW_TIMER,10
+BATT_ARM_VOLT,14.8

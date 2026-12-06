@@ -1,0 +1,11 @@
+BATT_CAPACITY,16000
+BATT_LOW_VOLT,19.8
+BATT_LOW_MAH,3200
+BATT_CRT_VOLT,18.6
+BATT_CRT_MAH,1600
+BATT_FS_LOW_ACT,2
+BATT_FS_CRT_ACT,1
+BATT_FS_VOLTSRC,1
+BATT_ARM_VOLT,22.2
+# Show % from mAh, not the DroneCAN power module's own (LiPo-like) estimate. Display only; failsafes use V/mAh.
+BATT_OPTIONS,1

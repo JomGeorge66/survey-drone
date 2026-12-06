@@ -1,0 +1,17 @@
+# Dashboard against ArduPilot SITL wired like the Jetson (docs/reference.md R10):
+#   sim_vehicle.py -v ArduCopter -L NIT_AP --console --map --out=udp:127.0.0.1:14561   (14550 is already there)
+# Mission Planner on 14550, this dashboard on 14561, the capture service on tcp 5763 (R7).
+#   python -m surveydash -c config.sitl.yaml
+data_dir: ~/surveydash-sitl
+
+mavlink:
+  connection: udpin:127.0.0.1:14561
+
+capture:
+  url: http://127.0.0.1:8080        # the capture service from R7; leave it running
+
+battery:
+  cells: 3                          # SITL simulates a 3S pack
+
+energy:
+  full_pack_minutes: 12             # SITL drill: splits the 10-acre drill field into 3 sorties, 5/5/4 passes (11 gives 4, 20 gives 2)
